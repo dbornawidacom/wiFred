@@ -267,7 +267,8 @@ void locoHandler(void)
   {
     setLEDvalues(ledForward, ledForward, "0/100");
   }
-  else if(myReverse)
+  else
+  if(myReverse)
   {
     setLEDvalues(ledReverse, ledForward, "0/100");
   }

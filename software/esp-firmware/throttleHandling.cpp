@@ -107,6 +107,8 @@ bool directionChangeUnlock = false;
  */
 bool directionChangeBlocked = false;
 
+bool directionChangeSwap = false;
+
 /**
  * Timestamp when direction switch was moved into center position
  */
@@ -407,7 +409,7 @@ void handleThrottle(void)
   // handle direction switch
   if(getInputPressed(KEY_REV))
   {
-    reverseOut = true;
+    reverseOut = !directionChangeSwap;
     log_v("Setting direction to reverse");
 
     if(0 <= centerFunction && centerFunction <= MAX_FUNCTION)
@@ -419,7 +421,7 @@ void handleThrottle(void)
   }
   if(getInputPressed(KEY_FWD))
   {
-    reverseOut = false;
+    reverseOut = directionChangeSwap;
     log_v("Setting direction to forward");
 
     if(0 <= centerFunction && centerFunction <= MAX_FUNCTION)
@@ -478,6 +480,16 @@ void handleThrottle(void)
       clearFunction(0);
     }
   }
+
+  if(getInputToggled(KEY_F8))
+  {
+    if(getInputState(KEY_F8))
+    {
+      log_v("Setting function F8");
+      directionChangeSwap = !directionChangeSwap;
+    }
+  }
+  
   // handle keys f1 to f8
   {
     // check for shift on press, remember shift for release

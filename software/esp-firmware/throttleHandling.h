@@ -114,6 +114,7 @@ bool allowDirectionChange();
  */
 bool blockDirectionChange();
 
+
 /**
  * Get state of input buttons
  * 
