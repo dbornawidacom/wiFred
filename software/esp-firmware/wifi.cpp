@@ -285,6 +285,16 @@ void writeMainPage()
     }
   }
 
+  if (server.hasArg("centerSwap"))
+  {
+    int temp = server.arg(String("centerSwap")).toInt();
+    if(CENTER_SWAP_IGNORE <= temp && temp <= MAX_FUNCTION)
+    {
+      centerSwap = temp;
+      saveGeneralConfig();
+    }
+  }
+
   // check if this is a "manually add WiFi network" request
   if (server.hasArg("wifiSSID"))
   {
@@ -472,8 +482,22 @@ void writeMainPage()
     resp += String("<option value=\"") + f + "\"" + (centerFunction == f ? " selected" : "") + ">Set F" + f + "</option>";
   }
               
-  resp        += String("</select><input type=\"submit\" value=\"Save setting\"></td></tr></table></form>")
-              + "<form action=\"index.html\" method=\"get\"><input type=\"hidden\" name=\"resetPoti\" value=\"true\"><input type=\"submit\" value=\"Reset speed calibration\"></form>"
+  resp        += String("</select><input type=\"submit\" value=\"Save setting\"></td></tr></table></form>");
+
+// dborn 230523
+  resp        += String("<form action=\"index.html\" method=\"get\"><table border=0>")
+               + "<tr><td>Swap of direction switch:</td><td><select id=\"centerSwap\" name=\"centerSwap\">"
+              + "<option value=\"-2\"" + (centerSwap == -1 ? " selected" : "") + ">No action</option>";
+  
+  for(int f=0; f <= MAX_FUNCTION; f++)
+  {
+    resp += String("<option value=\"") + f + "\"" + (centerSwap == f ? " selected" : "") + ">Set F" + f + "</option>";
+  }
+  resp        += String("</select><input type=\"submit\" value=\"Save setting\"></td></tr></table></form>");
+  
+// /dborn 
+  
+  resp        += String("<form action=\"index.html\" method=\"get\"><input type=\"hidden\" name=\"resetPoti\" value=\"true\"><input type=\"submit\" value=\"Reset speed calibration\"></form>")
               + "<form action=\"index.html\" method=\"get\">Actual battery voltage: <input type=\"text\" name=\"newVoltage\" value=\"" + batteryVoltage + "\"><input type=\"submit\" value=\"Correct battery voltage calibration\"></form>"
               + "<a href=resetConfig.html>Reset wiFred to factory defaults</a>\r\n"
               + "<a href=update>Update wiFred firmware</a>\r\n"
@@ -729,6 +753,7 @@ void initWiFi(void)
   server.on("/restart.html", restartESP);
   server.on("/resetConfig.html", resetESP);
   server.on("/api/getConfigXML", getConfigXML); // db211109 return config as xml
+  server.on("/api/getConfig.xml", getConfigXML); // db230523 second link windows block first
   server.on("/flashred.html", doFlashRED);  //db 220828 let red LED flash from extern x times
   server.onNotFound(writeMainPage);
 

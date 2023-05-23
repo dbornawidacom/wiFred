@@ -47,6 +47,8 @@ const int KEY_PIN[] = { 3, 11, 4, 37, 12, 5, 38, 13, 6,
 
 #define CENTER_FUNCTION_ZEROSPEED -1
 #define CENTER_FUNCTION_IGNORE -2
+#define CENTER_SWAP_IGNORE -1
+#define CENTER_SWAP_DEFAULT 8
 
 #define CENTER_FUNCTION_ESTOP_TIMEOUT 500
 
@@ -68,6 +70,7 @@ extern unsigned int potiMax;
  * -2: Ignore
  */
 extern int centerFunction;
+extern int centerSwap;
 
 /**
  * Status of direction switch

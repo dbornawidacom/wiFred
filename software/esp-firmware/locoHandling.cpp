@@ -83,6 +83,7 @@ volatile uint8_t newSpeed = 0;
  * Current "reverse setting" sent out to all locos
  */
 bool myReverse = false;
+bool mySwapDirection = false;
 
 /**
  * wiThrottle server and port to connect to
@@ -270,11 +271,31 @@ void locoHandler(void)
   else
   if(myReverse)
   {
-    setLEDvalues(ledReverse, ledForward, "0/100");
+    // dborn
+    // - setLEDvalues(ledReverse, ledForward, "0/100");
+    if (!mySwapDirection) // dborn +
+    {
+      setLEDvalues(ledReverse, ledForward, "0/100");
+    }
+    else
+    {
+      setLEDvalues(ledForward, ledReverse, "0/100");
+    } 
+    // /Dborn
   }
   else
   {
-    setLEDvalues(ledForward, ledReverse, "0/100");
+    // dborn 
+    // - setLEDvalues(ledForward, ledReverse, "0/100");
+    if (!mySwapDirection) // dborn +
+    {
+      setLEDvalues(ledForward, ledReverse, "0/100");
+    }
+    else
+    {
+      setLEDvalues(ledReverse, ledForward, "0/100");
+    } 
+    // / dborn
   }
 }
 
@@ -505,6 +526,12 @@ void clearFunction(uint8_t f)
   lastActivity = lastHeartBeat = millis();
 }
 
+void setSwapDirection(bool _swapDirection)
+{
+  mySwapDirection = _swapDirection;
+}
+
+  
 /**
  * Set current direction - only accepts the direction change if speed is zero
  */

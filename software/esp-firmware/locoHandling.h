@@ -115,6 +115,9 @@ void setSpeed(uint8_t newSpeed);
  */
 uint8_t getSpeed(void);
 
+
+void setSwapDirection(bool _swapDirection);
+
 /**
  * Send new direction value to wiThrottle handling code
  * 

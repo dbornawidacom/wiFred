@@ -62,6 +62,7 @@ void initConfig(void)
   battFactor = 1.05f;
 
   centerFunction = CENTER_FUNCTION_IGNORE;
+  centerSwap = CENTER_SWAP_IGNORE;
   
   if(!SPIFFS.begin())
   {
@@ -97,6 +98,7 @@ void initConfig(void)
         throttleName = strdup(s);
       }
       centerFunction = doc[FIELD_CONFIG_CENTERSWITCH] | CENTER_FUNCTION_IGNORE;
+      centerSwap = doc[FIELD_CONFIG_CENTERSWAP] | CENTER_SWAP_DEFAULT;
     }
     f.close();
   }
@@ -261,7 +263,8 @@ void saveGeneralConfig(void)
 
   doc[FIELD_NAME_NAME] = throttleName;
   doc[FIELD_CONFIG_CENTERSWITCH] = centerFunction;
-
+  doc[FIELD_CONFIG_CENTERSWAP] = centerSwap;
+  
   if(File f = SPIFFS.open(FN_CONFIG, "w"))
   {
     serializeJson(doc, f);

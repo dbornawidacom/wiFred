@@ -55,6 +55,7 @@
 
 #define FN_CONFIG "/config.txt"
 #define FIELD_CONFIG_CENTERSWITCH "centerSwitch"
+#define FIELD_CONFIG_CENTERSWAP "centerSwap"
 
 /**
  * A user-given name for this device

@@ -89,6 +89,7 @@ unsigned int potiMax;
  * -2: Ignore
  */
 int centerFunction;
+int centerSwap;
 
 /**
  * Status of direction switch
@@ -481,14 +482,15 @@ void handleThrottle(void)
     }
   }
 
-  if(getInputToggled(KEY_F8))
+ /* if(getInputToggled(KEY_F8))
   {
     if(getInputState(KEY_F8))
     {
       log_v("Setting function F8");
       directionChangeSwap = !directionChangeSwap;
+      setSwapDirection(directionChangeSwap);
     }
-  }
+  }*/
   
   // handle keys f1 to f8
   {
@@ -505,12 +507,24 @@ void handleThrottle(void)
             shift[f-1] = true;
             log_v("Setting function %u", f+8);
             setFunction(f + 8);
+
+            if (centerSwap == (f+8))
+            { log_v("direction swap function %u", f+8);
+              directionChangeSwap = !directionChangeSwap;
+              setSwapDirection(directionChangeSwap);
+            }
           }
           else
           {
             shift[f-1] = false;
             log_v("Setting function %u", f);
             setFunction(f);
+
+            if (centerSwap == f)
+            { log_v("direction swap function %u", f+8);
+              directionChangeSwap = !directionChangeSwap;
+              setSwapDirection(directionChangeSwap);
+            }
           }
         }
         else
