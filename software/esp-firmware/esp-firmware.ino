@@ -195,6 +195,7 @@ void loop() {
       break;
 
     case STATE_LOCOS_OFF:
+     
       showVoltage();
       if(millis() > stateTimeout)
       {

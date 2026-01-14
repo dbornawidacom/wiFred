@@ -229,12 +229,18 @@ void locoHandler(void)
           }
         }
         client.print(String("MT-") + locoThrottleID[currentLoco] + "<;>r\n");
+
+         
+         broadcastUDPext("wiFred_Loco_Off_"+locoThrottleID[currentLoco]);
       }
 
       locoState[currentLoco] = LOCO_INACTIVE;
       if(allLocosInactive())
       {
         switchState(STATE_LOCOS_OFF, 6000);
+
+        // DBorn260113
+        broadcastUDPext("wiFred_Loco_Down");
       }
     }
     else if(currentLoco == 3)
@@ -600,6 +606,19 @@ void setESTOP(void)
  */
 void requestLoco(uint8_t loco)
 {
+
+  if (loco==3)
+  {
+     if (getInputState(KEY_SHIFT))
+     {
+        setLEDblink(3);
+
+        potiMin = (potiMin + potiMax) / 2;
+        potiMax = potiMin;
+        saveAnalogConfig();
+     }
+  } 
+  
   // only act if the loco is valid...
   if(loco >= 4)
   {
@@ -626,6 +645,9 @@ void requestLoco(uint8_t loco)
   setESTOP();
   locoState[loco] = LOCO_FUNCTIONS;
   locoTimeout[loco] = millis() + 500;
+
+  // DBorn260113
+  broadcastUDPext("wiFred_Loco_On_"+locoThrottleID[loco]);
 }
 
 /**

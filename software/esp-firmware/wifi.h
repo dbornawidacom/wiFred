@@ -57,4 +57,6 @@ void scanWifi(void);
 
 void broadcastUDP(void);
 
+void broadcastUDPext(String myMessage);
+
 #endif

@@ -27,6 +27,8 @@
 #include "lowbat.h"
 #include "throttleHandling.h"
 
+#include "wifi.h"
+
 /**
  * LED handling tickers
  */
@@ -555,6 +557,7 @@ void handleThrottle(void)
       {
         log_v("Deactivating loco %u", l+1);
         locoState[l] = LOCO_DEACTIVATE;
+       
       }
       if(!getInputState((keys) ((int) KEY_LOCO1 + l)) && locoState[l] != LOCO_ACTIVE)
       {
@@ -703,10 +706,19 @@ void adcCallback(void)
     }
     if(batteryBuffer < EMPTY_BATTERY_THRESHOLD)
     {
+      if (!lowBattery)
+      {
+         broadcastUDPext("wiFred_bat_low");
+      }   
+      
       lowBattery = emptyBattery = true;
     }
     else if(batteryBuffer < LOW_BATTERY_THRESHOLD)
     {
+      if (!emptyBattery)
+      {
+         broadcastUDPext("wiFred_bat_empty");
+      }   
       emptyBattery = true;
     }
     else

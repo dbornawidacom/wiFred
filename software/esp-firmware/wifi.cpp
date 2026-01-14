@@ -745,6 +745,13 @@ void broadcastUDP(void)
   udp.broadcastTo("wiFred",UDP_BROADCAST_PORT);
 }
 
+
+void broadcastUDPext(String myMessage)
+{
+  AsyncUDP udp;
+  udp.broadcastTo(myMessage.c_str(),UDP_BROADCAST_PORT);
+}
+
 void initWiFi(void)
 {
   server.on("/", writeMainPage);
